@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Break Return Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header panel">
+        <div class="brand">
+          <p id="brand-kicker" class="brand-kicker">Airport Team Tool</p>
+          <h1 id="title">Break Return Time</h1>
+        </div>
+
+        <div class="locale-toggle" role="group" aria-label="Language">
+          <button type="button" id="locale-en" class="locale-button" aria-pressed="true">EN</button>
+          <button type="button" id="locale-tr" class="locale-button" aria-pressed="false">TR</button>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="start-label">
+        <label id="start-label" class="field-label" for="start-time">Break start time</label>
+        <input id="start-time" class="time-input" type="time" required />
+        <p id="start-help" class="field-help">Enter the exact time you left for break.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="duration-title">
+        <h2 id="duration-title">Break Duration</h2>
+
+        <div class="preset-grid" role="group" aria-label="Duration presets">
+          <button type="button" id="preset-30" class="preset-button" data-minutes="30">30m</button>
+          <button type="button" id="preset-45" class="preset-button" data-minutes="45">45m</button>
+          <button type="button" id="preset-60" class="preset-button" data-minutes="60">60m</button>
+        </div>
+
+        <div id="custom-duration" class="custom-grid" aria-label="Custom duration">
+          <div class="custom-field">
+            <label id="custom-hours-label" class="field-label" for="custom-hours">Hours</label>
+            <input
+              id="custom-hours"
+              class="number-input"
+              type="number"
+              min="0"
+              max="12"
+              inputmode="numeric"
+              value="0"
+            />
+          </div>
+          <div class="custom-field">
+            <label id="custom-minutes-label" class="field-label" for="custom-minutes">Minutes</label>
+            <input
+              id="custom-minutes"
+              class="number-input"
+              type="number"
+              min="0"
+              max="59"
+              inputmode="numeric"
+              value="0"
+            />
+          </div>
+        </div>
+
+        <p id="duration-error" class="error-text" aria-live="polite"></p>
+      </section>
+
+      <section id="result-panel" class="panel result-panel" aria-labelledby="result-title">
+        <h2 id="result-title">Return Time</h2>
+        <p id="return-time" class="return-time">--:--</p>
+        <p id="return-day-note" class="day-note" aria-live="polite"></p>
+
+        <div class="message-wrap">
+          <p id="message-label" class="field-label">WhatsApp message</p>
+          <p id="message-preview" class="message-preview">On break, back at --:--.</p>
+        </div>
+
+        <button type="button" id="copy-message" class="copy-button" disabled>Copy message</button>
+        <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>
